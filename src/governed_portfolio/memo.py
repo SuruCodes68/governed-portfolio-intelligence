@@ -84,14 +84,14 @@ Approve, reject, or modify this recommendation before any paper order.
 No order has been placed by this memo.
 
 ## Guardrail Checks
-Prompt-injection flags: {injection_flags if injection_flags else "none"}
-Evidence sufficiency: {sufficiency}
-Citation check: pending verification
+- Prompt-injection flags: {injection_flags if injection_flags else "none"}
+- Evidence sufficiency: {sufficiency}
+- Citation check: pending verification
 """
     invalid_citations = verify_citations(memo, evidence)
     memo = memo.replace(
-        "Citation check: pending verification",
-        f"Citation check: {'passed' if not invalid_citations else invalid_citations}",
+        "- Citation check: pending verification",
+        f"- Citation check: {'passed' if not invalid_citations else invalid_citations}",
     )
     return memo
 

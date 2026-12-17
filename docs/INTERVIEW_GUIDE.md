@@ -1,0 +1,48 @@
+# Interview Guide
+
+## Why not generic RAG?
+
+Naive RAG embeds everything, retrieves top chunks, and generates without
+governance or evaluation. This project filters by classification, permitted
+use, status, and version before ranking; combines BM25 and TF-IDF with RRF;
+reranks for diversity and required-document coverage; verifies citations;
+checks evidence sufficiency; and benchmarks against BM25, TF-IDF, and
+long-context baselines.
+
+## Why deterministic code for numbers?
+
+LLMs can explain evidence, but portfolio weights, beta, VaR, stress loss, and
+order proposals must be reproducible. Python and SQL own calculations and
+actions. The LLM layer is constrained to cited explanation.
+
+## How is data governance enforced?
+
+Data contracts define owner, steward, source, feed, adjustment, classification,
+permitted use, and prohibited use. Quality checks cover completeness,
+freshness, validity, uniqueness, reconciliation, and run health. Failed checks
+create exceptions with severity, owner, evidence, and remediation. Lineage
+traces source to raw payload, staging bar, quality checks, memo, and decision.
+
+## How is AI governance enforced?
+
+The retrieval registry stores document and chunk metadata, hashes, status,
+classification, and permitted use. Embedding models are versioned. AI
+governance checks registry completeness, metadata completeness, Recall@3, MRR,
+evidence sufficiency, citation verification, prompt-injection flags,
+unsupported claims, pending human review, and least-privilege roles.
+
+## What are the limitations?
+
+Alpaca free plan provides IEX-only real-time coverage and delayed historical
+full-market context, so volume is not full-market volume. Closes are
+split-adjusted, not dividend-adjusted. Stress tests are linear approximations.
+The corpus and golden set are small. Hashing embeddings prove adapter and
+registry design but are weaker than semantic embeddings. Paper trading does not
+prove real execution quality.
+
+## What would you build next?
+
+Replace hashing embeddings with a local sentence-transformer behind the same
+adapter, expand golden questions, add trading-calendar-aware freshness, add
+outcome review completion, add scheduling, and only then consider paper-order
+submission behind explicit approval and pre-trade checks.

@@ -10,6 +10,39 @@ The goal is not automated trading. The goal is a trustworthy decision-support sy
 - What action is proposed, who approved it, and what happened afterward?
 - Can the retrieval and AI layer prove that its evidence was permitted, current, and cited?
 
+## Demo screenshots
+
+### Risk dashboard
+<img src="docs/screenshots/risk.png" alt="Risk dashboard">
+
+### Systemic stress lab
+<img src="docs/screenshots/stress-lab.png" alt="Stress lab table">
+
+<img src="docs/screenshots/stress-lab-chart.png" alt="Stress lab chart">
+
+### Governance scorecard
+<img src="docs/screenshots/governance.png" alt="Governance checks">
+
+<img src="docs/screenshots/governance-scorecard.png" alt="Governance scorecard">
+
+### Governed retrieval
+<img src="docs/screenshots/retrieval.png" alt="Governed retrieval">
+
+### Cited risk memo
+<img src="docs/screenshots/memo.png" alt="Cited risk memo">
+
+## Verified highlights
+
+- Alpaca paper trading only; no live trading and no unattended orders.
+- Idempotent ingestion: 4,016 daily bars, 16 symbols, 0 quarantined.
+- Data quality checks passed: completeness, freshness, validity, uniqueness, reconciliation, pipeline health.
+- Governance scorecard: 100.0/100 on current visible checks, 0 open exceptions.
+- Hybrid retrieval: BM25 + TF-IDF + reciprocal rank fusion, Recall@3 1.000 and MRR 1.000 on 10 golden questions over 6 documents and 25 chunks.
+- Retrieval benchmark: about 500 context characters versus 4,198 long-context proxy characters on the small benchmark.
+- Cited memo with prompt-injection flags none, evidence sufficiency passed, citation check passed.
+- Human decision remains pending review; no paper order placed.
+- 65 tests passed and Ruff clean at latest local verification.
+
 ## Current status
 
 Built and verified locally:
@@ -136,3 +169,12 @@ Fill `.env` with paper-trading credentials only. Never commit `.env`.
 - Decision log stores dry-run proposals as pending_human_review; no paper order has been placed by the memo workflow.
 - Streamlit dashboard includes risk, stress lab, governance, retrieval, and memo tabs.
 - Tests and Ruff are run before each checkpoint.
+## Day 4 Verified Status
+
+- AI governance scorecard checks registry completeness, chunk metadata, retrieval Recall@3/MRR, evidence sufficiency, citation verification, prompt-injection flags, unsupported claims, pending human review, and least-privilege roles.
+- Query planner routes numeric questions to deterministic metrics, policy questions to governed documents, account questions to account snapshots, and mixed questions to a combination route.
+- Retrieval benchmark compares BM25, TF-IDF, hybrid RRF, and a long-context proxy. On 10 golden questions over 25 chunks, hybrid Recall@3 and MRR were 1.000 with about 500 average context characters versus 4,198 for long-context.
+- Outcome reviews are scheduled for 5, 20, and 60 trading days after a decision.
+- Human decision review supports approve, reject, and modify states. Approval is dry-run only and does not place an order.
+- CLI commands include quality, governance, retrieval, lineage, memo, export-sample, ai-governance, benchmark, drift, tail-risk, and plan-query.
+- Current local verification: 59 tests passed and Ruff clean.
