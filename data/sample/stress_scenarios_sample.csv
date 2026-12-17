@@ -1,0 +1,7 @@
+scenario,estimated_return,assumption,estimated_loss_on_100k
+market_down_20pct_beta_implied,-0.179773,SPY -20%; linear beta approximation,-17977.34
+market_down_10pct_beta_implied,-0.089887,SPY -10%; each holding moves by beta x SPY,-8988.67
+ai_concentration_unwind,-0.073,"NVDA -35%, QQQ -18%, MSFT -15%, AAPL -12%",-7300.0
+credit_and_bank_stress,-0.0435,"JPM -25%, SPY -8%, QQQ -10%",-4350.0
+rates_up_duration_shock,-0.0124,"TLT -12%, GLD -4%; other holdings unchanged",-1240.0
+energy_shock,-0.0043,"XOM +15%, SPY -5%, AMZN -6%",-430.0

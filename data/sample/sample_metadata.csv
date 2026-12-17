@@ -1,0 +1,2 @@
+source,feed,adjustment,symbols,trading_days,start_date,end_date,note
+Alpaca Basic free plan,iex,split,16,251,2025-12-16,2026-12-15,Aggregates only; raw licensed bars are not redistributed.

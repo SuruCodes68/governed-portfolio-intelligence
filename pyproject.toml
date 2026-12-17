@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "governed-portfolio-intelligence"
+version = "0.1.0"
+description = "Governed retrieval and portfolio risk intelligence using Alpaca paper trading"
+requires-python = ">=3.11"
+dependencies = [
+    "alpaca-py",
+    "numpy",
+    "pandas",
+    "plotly",
+    "psycopg[binary]",
+    "pydantic",
+    "python-dotenv",
+    "pyyaml",
+    "sqlalchemy",
+    "streamlit",
+    "typer",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

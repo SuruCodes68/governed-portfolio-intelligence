@@ -1,0 +1,70 @@
+portfolio_name: governed_paper_portfolio_v1
+base_currency: USD
+benchmark: SPY
+cash_target_weight: 0.00
+max_single_holding_weight: 0.25
+drift_alert_threshold: 0.03
+
+holdings:
+  - symbol: SPY
+    target_weight: 0.20
+    role: broad_market_core
+    thesis: Broad US equity exposure as the portfolio core and benchmark anchor.
+    invalidation: Sustained broad-market drawdown with systemic stress indicators deteriorating.
+  - symbol: QQQ
+    target_weight: 0.10
+    role: growth_tilt
+    thesis: Large-cap growth exposure, monitored for concentration and high beta.
+    invalidation: Growth concentration and correlation breakdown create unacceptable drawdown risk.
+  - symbol: AAPL
+    target_weight: 0.10
+    role: quality_technology
+    thesis: Large profitable technology holding with services revenue diversification.
+    invalidation: Thesis evidence weakens or position drift exceeds policy limits.
+  - symbol: MSFT
+    target_weight: 0.10
+    role: quality_technology
+    thesis: Enterprise software and cloud exposure with recurring revenue characteristics.
+    invalidation: Thesis evidence weakens or valuation and concentration risk become excessive.
+  - symbol: NVDA
+    target_weight: 0.08
+    role: high_beta_growth
+    thesis: AI infrastructure exposure, deliberately capped because volatility and beta are high.
+    invalidation: Volatility, drawdown, or concentration breaches trigger review.
+  - symbol: AMZN
+    target_weight: 0.08
+    role: consumer_platform
+    thesis: E-commerce and cloud platform exposure.
+    invalidation: Thesis evidence weakens or drift exceeds policy limits.
+  - symbol: JPM
+    target_weight: 0.07
+    role: financials
+    thesis: Large-bank exposure to financial-sector conditions.
+    invalidation: Credit stress or financial-sector systemic indicators deteriorate sharply.
+  - symbol: XOM
+    target_weight: 0.07
+    role: energy_diversifier
+    thesis: Energy exposure that may diversify equity-market sensitivity.
+    invalidation: Energy shock or thesis evidence changes materially.
+  - symbol: UNH
+    target_weight: 0.05
+    role: healthcare
+    thesis: Healthcare exposure with company-specific risk monitored separately from market beta.
+    invalidation: Company-specific drawdown or thesis evidence weakens.
+  - symbol: TLT
+    target_weight: 0.08
+    role: duration_defensive
+    thesis: Long-duration Treasury exposure for rate and flight-to-safety diversification.
+    invalidation: Rising-rate regime makes duration risk dominate diversification benefit.
+  - symbol: GLD
+    target_weight: 0.07
+    role: gold_diversifier
+    thesis: Gold exposure for crisis and inflation diversification.
+    invalidation: Gold no longer diversifies portfolio stress in observed data.
+
+watchlist:
+  - IWM
+  - LQD
+  - HYG
+  - XLF
+  - XLE

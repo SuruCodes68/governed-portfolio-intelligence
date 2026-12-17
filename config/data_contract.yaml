@@ -1,0 +1,44 @@
+dataset: alpaca_daily_bars
+owner: Suranjana Aryal
+steward: governed_portfolio_pipeline
+source: Alpaca Basic free plan
+feed: iex
+adjustment: split
+classification: licensed_market_data
+permitted_use:
+  - local_portfolio_risk_analysis
+  - local_governed_retrieval_evidence
+  - github_sample_aggregates_only
+not_permitted:
+  - redistribute_raw_market_data
+  - present_iex_volume_as_full_market_volume
+  - present_split_adjusted_close_as_dividend_adjusted
+expected_symbols:
+  - SPY
+  - QQQ
+  - IWM
+  - AAPL
+  - MSFT
+  - NVDA
+  - AMZN
+  - JPM
+  - XOM
+  - UNH
+  - TLT
+  - LQD
+  - HYG
+  - GLD
+  - XLF
+  - XLE
+minimum_rows_per_symbol: 240
+max_latest_date_lag_days: 4
+rules:
+  prices_must_be_positive: true
+  high_must_be_greater_than_or_equal_low: true
+  volume_must_be_non_negative: true
+  duplicate_symbol_date_not_allowed: true
+  quarantine_invalid_records: true
+retention:
+  raw_payloads: keep_for_lineage_and_replay
+  staging_bars: keep_for_risk_history
+  secrets: never_store_in_database_or_git

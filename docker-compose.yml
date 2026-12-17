@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: governed-portfolio-postgres
+    environment:
+      POSTGRES_DB: governed_portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio
+    ports:
+      - "5434:5432"
+    volumes:
+      - governed_portfolio_pgdata:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d governed_portfolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  governed_portfolio_pgdata:
