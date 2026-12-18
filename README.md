@@ -202,3 +202,9 @@ and data-licensing policies. Golden set expanded to 25 questions. On that
 set, Hybrid BM25 + semantic RRF reached Recall@3 1.000 and MRR 0.960 with
 about 499 average context characters versus 5,469 for long-context proxy.
 Semantic alone was slower and lower MRR, so hybrid is the governed default.
+## Scheduling update
+
+Daily runner plans or executes ingestion, account snapshot, quality,
+governance, retrieval registry sync, and AI governance in order. It is
+dry-run by default, stops on first failure, and never places a paper order.
+See docs/SCHEDULING.md for Windows Task Scheduler setup.
