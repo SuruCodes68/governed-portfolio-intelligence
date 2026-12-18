@@ -37,4 +37,4 @@ The project implements its own governed retrieval core:
 - Daily closes are split-adjusted, not dividend-adjusted.
 - Stress scenarios are linear approximations, not predictions.
 - Retrieval evaluation currently uses a small internal corpus and golden-question set.
-- SEC narrative filings are not a core dependency unless a free direct-from-SEC readability spike succeeds.
+- SEC filings are intentionally out of scope for this version; governed evidence is internal policy documentation.

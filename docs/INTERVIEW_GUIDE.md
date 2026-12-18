@@ -52,8 +52,8 @@ Problem: hashing embeddings match exact tokens, so approval wording can rank
 below unrelated governance text. Solution: local all-MiniLM-L6-v2 semantic
 embeddings behind the same adapter, with model/version/dimension stored in
 the governance registry. Hashing remains baseline/fallback. Evaluation:
-semantic-only MRR 0.950 versus hashing 0.900 on 10 golden questions;
-BM25 + semantic hybrid Recall@3 and MRR 1.000. Limitation: small corpus,
+on 25 golden questions, semantic-only MRR 0.913 versus hashing 0.920;
+BM25 + semantic hybrid Recall@3 1.000 and MRR 0.960. Limitation: small corpus,
 higher latency, and model download/cache must be governed like any dependency.
 ## Trading calendar interview explanation
 

@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 from pathlib import Path
 
 import pandas as pd
@@ -7,16 +7,32 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from governed_portfolio.benchmark import FusionRetriever
+from governed_portfolio.embeddings import EmbeddingIndex
 from governed_portfolio.governance import build_governance_scorecard
 from governed_portfolio.hybrid_retrieval import HybridRetriever, evaluate_retriever
 from governed_portfolio.memo import build_risk_memo
 from governed_portfolio.portfolio import allocation_preview, load_portfolio_config
 from governed_portfolio.quality import run_quality_checks
-from governed_portfolio.retrieval import load_corpus
+from governed_portfolio.retrieval import BM25Index, load_corpus
 from governed_portfolio.risk import risk_summary
 from governed_portfolio.risk_report import load_close_prices
 from governed_portfolio.systemic import portfolio_beta, stress_scenarios
 
+
+@st.cache_resource
+def build_dashboard_retriever():
+    chunks = load_corpus()
+    try:
+        from governed_portfolio.semantic_embeddings import SentenceTransformerEmbedder
+
+        semantic_index = EmbeddingIndex(
+            chunks,
+            embedder=SentenceTransformerEmbedder(),
+        )
+        return FusionRetriever([BM25Index(chunks), semantic_index]), "BM25 + semantic RRF"
+    except (ImportError, OSError, RuntimeError, ValueError):
+        return HybridRetriever(chunks), "BM25 + TF-IDF RRF fallback"
 st.set_page_config(page_title="Governed Portfolio Intelligence", layout="wide")
 st.title("Governed Portfolio Intelligence")
 st.caption(
@@ -109,9 +125,9 @@ with tab_governance:
         st.write(f"Open exceptions created: {len(result['exceptions'])}")
 
 with tab_retrieval:
-    st.subheader("Governed hybrid retrieval")
-    chunks = load_corpus()
-    retriever = HybridRetriever(chunks)
+    st.subheader("Governed hybrid retrieval: BM25 + semantic RRF")
+    retriever, retriever_name = build_dashboard_retriever()
+    st.caption(f"Retriever: {retriever_name}")
     evaluation = evaluate_retriever(retriever, top_k=3)
     st.metric("Recall@3", f"{evaluation['recall_at_k']:.3f}")
     st.metric("MRR", f"{evaluation['mrr']:.3f}")
@@ -149,3 +165,4 @@ with tab_memo:
         ),
     )
     st.markdown(memo)
+

@@ -37,11 +37,11 @@ The goal is not automated trading. The goal is a trustworthy decision-support sy
 - Idempotent ingestion: 4,016 daily bars, 16 symbols, 0 quarantined.
 - Data quality checks passed: completeness, freshness, validity, uniqueness, reconciliation, pipeline health.
 - Governance scorecard: 100.0/100 on current visible checks, 0 open exceptions.
-- Hybrid retrieval: BM25 + TF-IDF + reciprocal rank fusion, Recall@3 1.000 and MRR 1.000 on 10 golden questions over 6 documents and 25 chunks.
-- Retrieval benchmark: about 500 context characters versus 4,198 long-context proxy characters on the small benchmark.
+- Governed hybrid retrieval: BM25 + local semantic embeddings + reciprocal rank fusion, Recall@3 1.000 and MRR 0.960 on 25 golden questions over 8 internal documents and 33 chunks.
+- Retrieval benchmark: about 499 average context characters versus 5,469 long-context proxy characters on the small internal benchmark.
 - Cited memo with prompt-injection flags none, evidence sufficiency passed, citation check passed.
 - Human decision remains pending review; no paper order placed.
-- 65 tests passed and Ruff clean at latest local verification.
+- 80 tests passed and Ruff clean at latest local verification.
 
 ## Current status
 
@@ -56,19 +56,20 @@ Built and verified locally:
 - Returns, weights, drift, volatility, maximum drawdown, correlation, and beta calculations
 - Versioned draft portfolio policy with target weights, roles, theses, and invalidation conditions
 - Dry-run allocation preview with fractional-share estimates
-- Alpaca account, position, and order snapshots
-- Cash plus positions equals equity reconciliation check
+- Alpaca account, position, and order snapshots with reconciliation check
+- Governed retrieval engine with BM25, TF-IDF, semantic embeddings, hybrid fusion, reranking, and evaluation
+- Evidence packs, cited risk memos, and local Ollama memo adapter with deterministic fallback
+- Human approval workflow before any paper order; no paper order placed
+- Decision log, outcome reviews, systemic-risk stress tests, tail-risk and drift reports
+- Governance scorecard, exception queue, lineage, and least-privilege database roles
+- Streamlit review interface, Typer CLI, sample aggregate exports, and GitHub Actions CI
 - Pytest test suite and Ruff linting
 
-Planned:
+Future optional work:
 
-- Governed retrieval engine with BM25, vector search, hybrid fusion, reranking, and evaluation
-- Evidence packs and cited risk memos
-- Human approval workflow before any paper order
-- Paper-order controls, fill reconciliation, and outcome review
-- Systemic-risk stress tests and correlation-breakdown monitoring
-- Governance scorecard and exception queue
-- Streamlit review interface
+- SEC filing evidence, only if a free readable extraction path is proven
+- Paid consolidated SIP data for full-market volume and intraday analysis
+- Orchestrator such as Airflow or Dagster if scheduling needs outgrow the local runner
 ## Architecture
 
     Alpaca free data + internal governed corpus + versioned portfolio policy
@@ -155,59 +156,25 @@ Fill `.env` with paper-trading credentials only. Never commit `.env`.
     docs/                   Design and learning notes
     app/                    Future Streamlit interface
     data/sample/            Reproducible sample data
-## Current Verified Status
+## Final verified status
 
-- Alpaca paper account connected read-only; no live trading.
-- Docker PostgreSQL on host port 5434.
-- Governed ingestion verified idempotent: 4,016 staging daily bars, 16 symbols, 0 quarantined.
-- Account snapshot reconciliation difference: 0.0.
-- Data quality checks pass for completeness, freshness, validity, uniqueness, reconciliation, and pipeline health.
-- Governance scorecard, exception queue, lineage trace, and least-privilege roles implemented.
-- Systemic stress lab implemented with beta-implied and direct-shock scenarios.
-- Custom governed retrieval engine implemented with BM25, TF-IDF vector search, reciprocal rank fusion, governance filters, and evaluation harness.
-- Cited memo generation includes prompt-injection flags, citation verification, and human decision gate.
-- Decision log stores dry-run proposals as pending_human_review; no paper order has been placed by the memo workflow.
-- Streamlit dashboard includes risk, stress lab, governance, retrieval, and memo tabs.
-- Tests and Ruff are run before each checkpoint.
-## Day 4 Verified Status
+- Alpaca paper account only; real market prices, simulated money and execution.
+- Idempotent PostgreSQL ingestion: 4,016 daily bars, 16 symbols, 251 trading days per symbol, 0 quarantined records at verification.
+- Data contracts, quality checks, governance catalog, scorecard, exception queue, lineage, and least-privilege database roles.
+- Risk analytics, systemic stress lab, tail-risk report, drift report, decision log, and human approve/reject/modify gate. No paper order has been placed.
+- Governed retrieval over 8 internal documents and 33 chunks: BM25, TF-IDF, hashing baseline, local semantic embeddings, hybrid reciprocal-rank fusion, coverage-aware reranking, and evidence-sufficiency checks.
+- Expanded benchmark on 25 golden questions: hybrid BM25 + semantic Recall@3 1.000, MRR 0.960, about 499 average context characters versus 5,469 for the long-context proxy. This is a small internal harness proof, not production retrieval proof.
+- Trading-calendar-aware freshness and outcome-review dates using NYSE holidays.
+- Governed daily runner is dry-run by default, stops on first failure, and never places an order. Scheduling guide is included; no Windows scheduled task is created by default.
+- Local Ollama memo adapter uses llama3.2:3b by default, enforces exactly three cited bullet lines, verifies citations and unsupported claims, allows one repair retry, and falls back to a deterministic memo if checks fail.
+- SEC filings are intentionally out of scope for this version. The governed corpus is internal policy evidence, not company filing evidence.
+- Latest local verification: 80 tests passed, Ruff clean.
 
-- AI governance scorecard checks registry completeness, chunk metadata, retrieval Recall@3/MRR, evidence sufficiency, citation verification, prompt-injection flags, unsupported claims, pending human review, and least-privilege roles.
-- Query planner routes numeric questions to deterministic metrics, policy questions to governed documents, account questions to account snapshots, and mixed questions to a combination route.
-- Retrieval benchmark compares BM25, TF-IDF, hybrid RRF, and a long-context proxy. On 10 golden questions over 25 chunks, hybrid Recall@3 and MRR were 1.000 with about 500 average context characters versus 4,198 for long-context.
-- Outcome reviews are scheduled for 5, 20, and 60 trading days after a decision.
-- Human decision review supports approve, reject, and modify states. Approval is dry-run only and does not place an order.
-- CLI commands include quality, governance, retrieval, lineage, memo, export-sample, ai-governance, benchmark, drift, tail-risk, and plan-query.
-- Current local verification: 59 tests passed and Ruff clean.
-## Semantic embedding update
+## Limitations
 
-Local sentence-transformers/all-MiniLM-L6-v2 embeddings are registered as
-sentence-transformer-all-minilm-l6-v2-v1 with 384 dimensions. Hashing
-embeddings remain as a deterministic baseline/fallback. On the small
-10-question benchmark, semantic-only MRR was 0.950 versus hashing 0.900,
-and hybrid BM25 + semantic RRF reached Recall@3 1.000 and MRR 1.000 with
-about 530 average context characters versus 4,198 for long-context proxy.
-Semantic search is slower than BM25/TF-IDF, so latency is reported in
-docs/BENCHMARK.md.
-## Trading-calendar update
-
-Freshness and outcome-review scheduling now use NYSE trading days, skipping
-weekends and full-day market holidays. Early closes still count as trading
-days for daily bars. Example: 2026-12-24 plus 1 trading day is 2026-12-28,
-skipping Christmas and the weekend. Freshness contract allows at most 2
-trading days of lag.
-## Expanded retrieval evaluation
-
-Corpus expanded to 8 internal documents and 33 chunks, including model-risk
-and data-licensing policies. Golden set expanded to 25 questions. On that
-set, Hybrid BM25 + semantic RRF reached Recall@3 1.000 and MRR 0.960 with
-about 499 average context characters versus 5,469 for long-context proxy.
-Semantic alone was slower and lower MRR, so hybrid is the governed default.
-## Scheduling update
-
-Daily runner plans or executes ingestion, account snapshot, quality,
-governance, retrieval registry sync, and AI governance in order. It is
-dry-run by default, stops on first failure, and never places a paper order.
-See docs/SCHEDULING.md for Windows Task Scheduler setup.
-## Local Ollama memo update
-
-The memo layer can call a local Ollama model (`llama3.2:3b` by default, override with `OLLAMA_MODEL`) through `src/governed_portfolio/ollama_adapter.py`. No Ollama account or API key is required for local use, and evidence stays on the laptop. The model must return exactly three cited bullet lines; citation and unsupported-claim checks run before acceptance, with one repair retry. If Ollama is unavailable or output still fails checks, the deterministic fallback memo is used. The LLM does not calculate weights or place orders; human approval remains required.
+- Alpaca free-plan real-time data is IEX-only: prices are real, but volume is venue-specific and partial, not full-market consolidated volume.
+- Daily closes are split-adjusted, not dividend-adjusted.
+- Portfolio target weights are a draft policy for decision-support testing, not a final investment recommendation.
+- Stress scenarios are linear approximations, not predictions.
+- Retrieval benchmark uses a small internal corpus and golden-question set.
+- A small local LLM is weaker than frontier cloud models, so citation checks, deterministic fallback, and human approval are required.

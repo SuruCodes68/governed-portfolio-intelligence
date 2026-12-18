@@ -15,12 +15,12 @@
 - AI governance scorecard
 - Query planner/router
 - Retrieval benchmark versus long-context proxy
-- Outcome reviews scheduled at 5, 20, and 60 business days
+- Outcome reviews scheduled at 5, 20, and 60 trading days
 - Human decision review function
 - Hashing embedding registry, 25 embeddings, idempotent sync
 - Reliability drills: retry/backoff, schema drift, quarantine failure drill
 - Dashboard tabs: Risk, Stress Lab, Governance, Retrieval, Memo
-- 65 tests passed and Ruff clean at latest checkpoint
+- 80 tests passed and Ruff clean at latest checkpoint
 
 ## Before GitHub push
 
@@ -41,7 +41,7 @@
 - Stress scenarios are linear approximations, not predictions
 - Corpus and golden set are small
 - Hashing embeddings are weaker than semantic embeddings
-- No live LLM yet; deterministic fallback and adapter boundary only
+- Local Ollama LLM verified; deterministic fallback remains required
 - Paper trading does not prove real execution quality
 ## Semantic embeddings verified
 

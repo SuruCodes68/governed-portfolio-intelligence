@@ -23,7 +23,7 @@ approval before any action, logs the decision, and schedules outcome reviews.
 8. Show benchmark: BM25, TF-IDF, hybrid, long-context context-size tradeoff.
 9. Show AI governance scorecard and embedding model registry.
 10. Close with limitations: IEX-only volume, split-adjusted closes, small corpus,
-    small golden set, paper trading only, no live LLM yet.
+    small internal golden set, paper trading only, local Ollama memo with deterministic fallback.
 
 ## Screenshot checklist
 
