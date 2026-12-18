@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -7,6 +7,12 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      ALPACA_API_KEY: ci_dummy_key
+      ALPACA_API_SECRET: ci_dummy_secret
+      ALPACA_PAPER: "true"
+      ALPACA_DATA_FEED: iex
+      DATABASE_URL: postgresql://portfolio:portfolio@localhost:5434/governed_portfolio
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,4 +26,3 @@ jobs:
         run: python -m ruff check src tests app
       - name: Test
         run: python -m pytest -q
-
