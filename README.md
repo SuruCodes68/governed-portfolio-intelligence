@@ -1,4 +1,4 @@
-# Governed Portfolio Intelligence
+﻿# Governed Portfolio Intelligence
 
 A learning-first, governance-first paper-portfolio system built with Alpaca's free data plan, Python, and PostgreSQL.
 
@@ -124,7 +124,7 @@ Governance runs across every layer: catalog, classification, permitted use, line
 - Retrieved text is untrusted evidence, never instructions.
 ## Local setup
 
-Requirements: Python 3.11+, Docker Desktop, and a free Alpaca paper-trading account.
+Requirements: Python 3.13, Docker Desktop, and a free Alpaca paper-trading account. Optional: Ollama with llama3.2:3b for local cited memos; deterministic fallback works without it.
 
     python -m venv .venv
     .venv\Scripts\Activate.ps1
@@ -145,7 +145,9 @@ Fill `.env` with paper-trading credentials only. Never commit `.env`.
     python -m governed_portfolio.portfolio
     python -m governed_portfolio.account_snapshot
     python -m pytest -q
-    python -m ruff check src tests
+    python -m ruff check src tests app
+
+streamlit run app/streamlit_app.py
 
 ## Project structure
 
@@ -154,7 +156,7 @@ Fill `.env` with paper-trading credentials only. Never commit `.env`.
     src/governed_portfolio/ Python package
     tests/                  Pytest tests
     docs/                   Design and learning notes
-    app/                    Future Streamlit interface
+    app/                    Streamlit review dashboard
     data/sample/            Reproducible sample data
 ## Final verified status
 
