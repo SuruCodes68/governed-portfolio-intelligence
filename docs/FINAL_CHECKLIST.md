@@ -49,3 +49,9 @@
 - Registry: 25 semantic embeddings, idempotent sync.
 - Benchmark includes hashing, semantic, and BM25 + semantic hybrid.
 - Hashing kept as baseline/fallback.
+## Local Ollama verified
+
+- Ollama runs locally with llama3.2:3b; no account/API key required.
+- Adapter enforces cited three-bullet output, one repair retry, deterministic fallback.
+- Live memo accepted with Source: ollama and fallback reason None.
+- LLM does not calculate weights or place orders.

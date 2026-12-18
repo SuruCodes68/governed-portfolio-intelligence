@@ -62,3 +62,6 @@ holidays. I added a trading-calendar module with NYSE full-day closures,
 used it for freshness lag and 5/20/60-day outcome reviews, and tested
 Christmas/New Year boundaries. Limitation: holiday list must be maintained
 or replaced by an exchange calendar feed in production.
+## Local Ollama interview explanation
+
+I used a small local Ollama model instead of a frontier cloud model because the LLM job is narrow: write a cited memo from governed evidence while deterministic code owns numbers and actions. The adapter sends packed evidence to localhost, enforces a three-bullet citation contract, verifies citations and unsupported claims, allows one repair retry, and falls back to a deterministic memo if checks fail. Limitation: a 3B local model is weaker than frontier models, so governance checks and human approval are essential.

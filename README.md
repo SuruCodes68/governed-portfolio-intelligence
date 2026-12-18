@@ -208,3 +208,6 @@ Daily runner plans or executes ingestion, account snapshot, quality,
 governance, retrieval registry sync, and AI governance in order. It is
 dry-run by default, stops on first failure, and never places a paper order.
 See docs/SCHEDULING.md for Windows Task Scheduler setup.
+## Local Ollama memo update
+
+The memo layer can call a local Ollama model (`llama3.2:3b` by default, override with `OLLAMA_MODEL`) through `src/governed_portfolio/ollama_adapter.py`. No Ollama account or API key is required for local use, and evidence stays on the laptop. The model must return exactly three cited bullet lines; citation and unsupported-claim checks run before acceptance, with one repair retry. If Ollama is unavailable or output still fails checks, the deterministic fallback memo is used. The LLM does not calculate weights or place orders; human approval remains required.
