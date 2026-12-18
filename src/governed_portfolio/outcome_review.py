@@ -1,20 +1,15 @@
 import uuid
-from datetime import date, timedelta
+from datetime import date
 
 import pandas as pd
 from sqlalchemy import create_engine, text
 
 from governed_portfolio.config import Settings
+from governed_portfolio.trading_calendar import add_trading_days
 
 
 def add_business_days(start: date, days: int) -> date:
-    current = start
-    added = 0
-    while added < days:
-        current += timedelta(days=1)
-        if current.weekday() < 5:
-            added += 1
-    return current
+    return add_trading_days(start, days)
 
 
 def schedule_outcome_reviews(decision_id: str, decision_date: date) -> list[dict]:

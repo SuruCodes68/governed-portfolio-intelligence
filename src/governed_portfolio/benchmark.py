@@ -88,7 +88,7 @@ def write_benchmark_report(path: str = "docs/BENCHMARK.md") -> list[dict]:
     lines = [
         "# Retrieval Benchmark",
         "",
-        "Golden set: 10 questions over 6 internal documents and 25 chunks.",
+        "Golden set: 25 questions over 8 internal documents and 33 chunks.",
         "This is a small harness-proof benchmark, not proof retrieval is solved.",
         "",
         "| Method | Recall@3 | MRR | Avg latency ms | Avg context chars |",

@@ -188,3 +188,17 @@ and hybrid BM25 + semantic RRF reached Recall@3 1.000 and MRR 1.000 with
 about 530 average context characters versus 4,198 for long-context proxy.
 Semantic search is slower than BM25/TF-IDF, so latency is reported in
 docs/BENCHMARK.md.
+## Trading-calendar update
+
+Freshness and outcome-review scheduling now use NYSE trading days, skipping
+weekends and full-day market holidays. Early closes still count as trading
+days for daily bars. Example: 2026-12-24 plus 1 trading day is 2026-12-28,
+skipping Christmas and the weekend. Freshness contract allows at most 2
+trading days of lag.
+## Expanded retrieval evaluation
+
+Corpus expanded to 8 internal documents and 33 chunks, including model-risk
+and data-licensing policies. Golden set expanded to 25 questions. On that
+set, Hybrid BM25 + semantic RRF reached Recall@3 1.000 and MRR 0.960 with
+about 499 average context characters versus 5,469 for long-context proxy.
+Semantic alone was slower and lower MRR, so hybrid is the governed default.

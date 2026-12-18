@@ -55,3 +55,10 @@ the governance registry. Hashing remains baseline/fallback. Evaluation:
 semantic-only MRR 0.950 versus hashing 0.900 on 10 golden questions;
 BM25 + semantic hybrid Recall@3 and MRR 1.000. Limitation: small corpus,
 higher latency, and model download/cache must be governed like any dependency.
+## Trading calendar interview explanation
+
+Business days are not enough for market data because exchanges close on
+holidays. I added a trading-calendar module with NYSE full-day closures,
+used it for freshness lag and 5/20/60-day outcome reviews, and tested
+Christmas/New Year boundaries. Limitation: holiday list must be maintained
+or replaced by an exchange calendar feed in production.

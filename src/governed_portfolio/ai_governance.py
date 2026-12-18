@@ -77,8 +77,8 @@ def ai_governance_report() -> dict:
     ]
 
     checks = {
-        "registry_documents": documents >= 6,
-        "registry_chunks": chunks >= 25,
+        "registry_documents": documents >= 8,
+        "registry_chunks": chunks >= 33,
         "chunk_metadata_complete": incomplete_chunks == 0,
         "retrieval_recall_at_3": evaluation["recall_at_k"] >= 0.90,
         "retrieval_mrr": evaluation["mrr"] >= 0.90,

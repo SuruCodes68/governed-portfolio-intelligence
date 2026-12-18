@@ -112,7 +112,21 @@ GOLDEN_QUESTIONS = [
         "query": "pending human review approve reject modify",
         "expected": "operations_runbook::chunk-2",
     },
-]
+    {"query": "who gives final signoff before pretend trade", "expected": "investment_policy::chunk-2"},
+    {"query": "what evidence standard supports recommendation", "expected": "investment_policy::chunk-3"},
+    {"query": "broad market core SPY role", "expected": "holding_theses::chunk-0"},
+    {"query": "banks energy JPM XOM diversification", "expected": "holding_theses::chunk-3"},
+    {"query": "healthcare consumer UNH AMZN thesis", "expected": "holding_theses::chunk-4"},
+    {"query": "classify licensed market sensitive account secrets", "expected": "ai_data_governance_policy::chunk-0"},
+    {"query": "permitted use retrieval evidence only", "expected": "ai_data_governance_policy::chunk-1"},
+    {"query": "trace answer source chunk decision audit", "expected": "ai_data_governance_policy::chunk-3"},
+    {"query": "daily run ingestion quality governance order", "expected": "operations_runbook::chunk-0"},
+    {"query": "pipeline failure quarantine incident handling", "expected": "operations_runbook::chunk-1"},
+    {"query": "stress scenarios market credit rates energy", "expected": "systemic_risk_playbook::chunk-1"},
+    {"query": "warning signs correlation liquidity contagion", "expected": "systemic_risk_playbook::chunk-2"},
+    {"query": "model version inventory prompt threshold registry", "expected": "model_risk_policy::chunk-0"},
+    {"query": "model change benchmark rollback silent replacement", "expected": "model_risk_policy::chunk-1"},
+    {"query": "raw licensed bars github redistribution sample aggregates", "expected": "data_licensing_policy::chunk-1"},]
 
 
 def evaluate_retriever(retriever: HybridRetriever, top_k: int = 3) -> dict:

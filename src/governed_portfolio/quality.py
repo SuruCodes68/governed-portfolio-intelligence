@@ -7,6 +7,10 @@ from sqlalchemy import text
 
 from governed_portfolio.config import Settings
 from governed_portfolio.ingestion import make_engine
+from governed_portfolio.trading_calendar import (
+    latest_expected_trading_day,
+    trading_days_between,
+)
 
 
 @dataclass(frozen=True)
@@ -70,15 +74,16 @@ def run_quality_checks() -> list[QualityCheck]:
         latest = conn.execute(
             text("SELECT max(trading_date) AS latest_date FROM staging.daily_bars")
         ).scalar_one()
-        lag_days = (date.today() - latest).days
+        expected_latest = latest_expected_trading_day(date.today())
+        lag_days = trading_days_between(latest, expected_latest)
         checks.append(
             QualityCheck(
                 name="freshness",
                 status="passed"
-                if lag_days <= int(contract["max_latest_date_lag_days"])
+                if lag_days <= int(contract.get("max_latest_trading_day_lag", contract.get("max_latest_date_lag_days", 2)))
                 else "failed",
-                observed=f"latest={latest}, lag_days={lag_days}",
-                expected=f"lag <= {contract['max_latest_date_lag_days']} calendar days",
+                observed=f"latest={latest}, expected_latest={expected_latest}, trading_day_lag={lag_days}",
+                expected=f"lag <= {contract.get('max_latest_trading_day_lag', 2)} trading days",
             )
         )
 

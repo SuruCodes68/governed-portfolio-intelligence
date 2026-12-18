@@ -31,7 +31,7 @@ expected_symbols:
   - XLF
   - XLE
 minimum_rows_per_symbol: 240
-max_latest_date_lag_days: 4
+max_latest_trading_day_lag: 2
 rules:
   prices_must_be_positive: true
   high_must_be_greater_than_or_equal_low: true
