@@ -1,10 +1,12 @@
 import time
 from pathlib import Path
 
+from governed_portfolio.embeddings import EmbeddingIndex
 from governed_portfolio.hybrid_retrieval import (
     HybridRetriever,
     TfidfVectorIndex,
     evaluate_retriever,
+    reciprocal_rank_fusion,
 )
 from governed_portfolio.retrieval import BM25Index, load_corpus
 
@@ -15,6 +17,15 @@ class IndexRetriever:
 
     def search(self, query: str, top_k: int = 3):
         return self.index.search(query, top_k=top_k)
+
+
+class FusionRetriever:
+    def __init__(self, indexes):
+        self.indexes = indexes
+
+    def search(self, query: str, top_k: int = 3):
+        rankings = [index.search(query, top_k=10) for index in self.indexes]
+        return reciprocal_rank_fusion(rankings)[:top_k]
 
 
 def benchmark_retriever(name: str, retriever, chunks) -> dict:
@@ -35,13 +46,30 @@ def benchmark_retriever(name: str, retriever, chunks) -> dict:
     }
 
 
-def run_benchmark() -> list[dict]:
+def run_benchmark(include_semantic: bool = False) -> list[dict]:
     chunks = load_corpus()
     methods = [
         ("BM25 only", IndexRetriever(BM25Index(chunks))),
         ("TF-IDF only", IndexRetriever(TfidfVectorIndex(chunks))),
+        ("Hashing embedding only", IndexRetriever(EmbeddingIndex(chunks))),
         ("Hybrid RRF", HybridRetriever(chunks)),
     ]
+    if include_semantic:
+        from governed_portfolio.semantic_embeddings import SentenceTransformerEmbedder
+
+        semantic_index = EmbeddingIndex(
+            chunks,
+            embedder=SentenceTransformerEmbedder(),
+        )
+        methods.extend(
+            [
+                ("Semantic embedding only", IndexRetriever(semantic_index)),
+                (
+                    "Hybrid BM25 + semantic RRF",
+                    FusionRetriever([BM25Index(chunks), semantic_index]),
+                ),
+            ]
+        )
     results = [benchmark_retriever(name, retriever, chunks) for name, retriever in methods]
     results.append(
         {
@@ -56,7 +84,7 @@ def run_benchmark() -> list[dict]:
 
 
 def write_benchmark_report(path: str = "docs/BENCHMARK.md") -> list[dict]:
-    results = run_benchmark()
+    results = run_benchmark(include_semantic=True)
     lines = [
         "# Retrieval Benchmark",
         "",
@@ -80,7 +108,7 @@ def write_benchmark_report(path: str = "docs/BENCHMARK.md") -> list[dict]:
         [
             "",
             "Interpretation:",
-            "- Hybrid retrieval should match or beat single-method retrieval.",
+            "- Semantic embeddings should improve meaning-based matching over hashing.",
             "- Long-context has perfect recall by construction but sends every chunk.",
             "- Governed retrieval reduces context size and enforces permitted-use filters.",
             "- Expand golden questions before making production claims.",

@@ -43,3 +43,9 @@
 - Hashing embeddings are weaker than semantic embeddings
 - No live LLM yet; deterministic fallback and adapter boundary only
 - Paper trading does not prove real execution quality
+## Semantic embeddings verified
+
+- Local all-MiniLM-L6-v2, 384 dimensions, no API key.
+- Registry: 25 semantic embeddings, idempotent sync.
+- Benchmark includes hashing, semantic, and BM25 + semantic hybrid.
+- Hashing kept as baseline/fallback.

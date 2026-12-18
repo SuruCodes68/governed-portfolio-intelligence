@@ -46,3 +46,12 @@ Replace hashing embeddings with a local sentence-transformer behind the same
 adapter, expand golden questions, add trading-calendar-aware freshness, add
 outcome review completion, add scheduling, and only then consider paper-order
 submission behind explicit approval and pre-trade checks.
+## Semantic embeddings interview explanation
+
+Problem: hashing embeddings match exact tokens, so approval wording can rank
+below unrelated governance text. Solution: local all-MiniLM-L6-v2 semantic
+embeddings behind the same adapter, with model/version/dimension stored in
+the governance registry. Hashing remains baseline/fallback. Evaluation:
+semantic-only MRR 0.950 versus hashing 0.900 on 10 golden questions;
+BM25 + semantic hybrid Recall@3 and MRR 1.000. Limitation: small corpus,
+higher latency, and model download/cache must be governed like any dependency.

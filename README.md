@@ -178,3 +178,13 @@ Fill `.env` with paper-trading credentials only. Never commit `.env`.
 - Human decision review supports approve, reject, and modify states. Approval is dry-run only and does not place an order.
 - CLI commands include quality, governance, retrieval, lineage, memo, export-sample, ai-governance, benchmark, drift, tail-risk, and plan-query.
 - Current local verification: 59 tests passed and Ruff clean.
+## Semantic embedding update
+
+Local sentence-transformers/all-MiniLM-L6-v2 embeddings are registered as
+sentence-transformer-all-minilm-l6-v2-v1 with 384 dimensions. Hashing
+embeddings remain as a deterministic baseline/fallback. On the small
+10-question benchmark, semantic-only MRR was 0.950 versus hashing 0.900,
+and hybrid BM25 + semantic RRF reached Recall@3 1.000 and MRR 1.000 with
+about 530 average context characters versus 4,198 for long-context proxy.
+Semantic search is slower than BM25/TF-IDF, so latency is reported in
+docs/BENCHMARK.md.
